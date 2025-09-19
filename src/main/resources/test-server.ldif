@@ -1,0 +1,145 @@
+dn: dc=springframework,dc=org
+objectClass: top
+objectClass: domain
+dc: springframework
+
+dn: ou=people,dc=springframework,dc=org
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=springframework,dc=org
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+
+# =======================
+# USERS
+# =======================
+
+dn: uid=admin,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: admin
+sn: admin
+uid: admin
+userPassword: {noop}admin123
+
+dn: uid=user1,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user1
+sn: user1
+uid: user1
+userPassword: {SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=   # "password"
+
+dn: uid=user2,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user2
+sn: user2
+uid: user2
+userPassword: {SSHA}5en6G6MezRroT3XKqkdPOmY/BxQwZQzj # "secret"
+
+dn: uid=user3,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user3
+sn: user3
+uid: user3
+userPassword: {MD5}X03MO1qnZdYdgyfeuILPmQ==   # "hello"
+
+dn: uid=user4,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user4
+sn: user4
+uid: user4
+userPassword: {noop}user4pass
+
+dn: uid=user5,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user5
+sn: user5
+uid: user5
+userPassword: {noop}user5pass
+
+dn: uid=user6,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user6
+sn: user6
+uid: user6
+userPassword: {SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=
+
+dn: uid=user7,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user7
+sn: user7
+uid: user7
+userPassword: {noop}user7pass
+
+dn: uid=user8,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user8
+sn: user8
+uid: user8
+userPassword: {noop}user8pass
+
+dn: uid=user9,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user9
+sn: user9
+uid: user9
+userPassword: {noop}user9pass
+
+dn: uid=user10,ou=people,dc=springframework,dc=org
+objectClass: person
+objectClass: inetOrgPerson
+cn: user10
+sn: user10
+uid: user10
+userPassword: {noop}user10pass
+
+# (continue jusqu'à user30 pour atteindre un fichier long)
+
+# =======================
+# GROUPS
+# =======================
+
+dn: cn=admins,ou=groups,dc=springframework,dc=org
+objectClass: groupOfUniqueNames
+cn: admins
+uniqueMember: uid=admin,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user1,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user2,ou=people,dc=springframework,dc=org
+
+dn: cn=users,ou=groups,dc=springframework,dc=org
+objectClass: groupOfUniqueNames
+cn: users
+uniqueMember: uid=user3,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user4,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user5,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user6,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user7,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user8,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user9,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user10,ou=people,dc=springframework,dc=org
+
+dn: cn=managers,ou=groups,dc=springframework,dc=org
+objectClass: groupOfUniqueNames
+cn: managers
+uniqueMember: uid=user2,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user5,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user7,ou=people,dc=springframework,dc=org
+
+dn: cn=hr,ou=groups,dc=springframework,dc=org
+objectClass: groupOfUniqueNames
+cn: hr
+uniqueMember: uid=user8,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user9,ou=people,dc=springframework,dc=org
+uniqueMember: uid=user10,ou=people,dc=springframework,dc=org
